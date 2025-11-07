@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TCG Playtester</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>TCG Playtester</h1>
+      <div class="header-actions">
+        <button id="btn-reset" class="btn">Reset</button>
+        <button id="btn-export" class="btn">Export</button>
+        <label class="file-label">
+          Import List
+          <input id="import-file" type="file" accept=".txt" />
+        </label>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <nav class="tabs">
+        <button data-tab="build" class="tab active">Search & Build</button>
+        <button data-tab="board" class="tab">Board</button>
+      </nav>
+
+      <section id="tab-build" class="tab-panel active">
+        <!-- API settings row -->
+        <div class="search-row" style="margin-bottom: 6px">
+          <select id="api-source" class="input" style="max-width: 220px">
+            <option value="poketcg">Pokémon TCG API</option>
+            <option value="scrydex">Scrydex (stub)</option>
+          </select>
+          <input id="api-key" class="input" placeholder="API key (optional)" />
+          <button id="api-save" class="btn">Save API</button>
+        </div>
+
+        <div class="build-columns">
+          <div class="search-panel">
+            <div class="search-row">
+              <input
+                id="search-input"
+                class="input"
+                placeholder="Search cards (name, set, number)..."
+              />
+              <button id="search-btn" class="btn">Search</button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+            <div class="search-footer" id="search-footer">
+              <button id="load-more" class="btn">Load More</button>
+              <span id="search-status" class="status"></span>
+            </div>
+          </div>
+
+          <div class="deck-panel">
+            <div class="panel-header">
+              <h2>Deck Pool</h2>
+              <div>
+                <button id="btn-shuffle" class="btn">Shuffle</button>
+                <button id="btn-set-aside-6" class="btn">Set 6 Aside</button>
+              </div>
+            </div>
+            <div id="deck-pool" class="deck-pool-list"></div>
+
+            <div class="panel-header">
+              <h2>Set Aside (6)</h2>
+            </div>
+            <div id="set-aside" class="set-aside-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-board" class="tab-panel">
+        <div class="board-wrapper">
+          <aside class="sidebar">
+            <h3>Deck (Face-down)</h3>
+            <div class="deck-stack">
+              <button id="btn-draw" class="btn">Draw</button>
+              <div
+                id="deck-facedown"
+                class="pile facedown"
+                title="Deck pile"
+              ></div>
+              <div class="pile-stats"><span id="deck-count">0</span> cards</div>
+            </div>
+
+            <h3>Discard</h3>
+            <div id="discard-pile" class="pile discard"></div>
+
+            <h3>From List</h3>
+            <div id="from-list" class="from-list"></div>
+          </aside>
+
+          <section class="board" id="board"></section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span
+        >Drag from “From List” or draw from Deck. Click card controls to
+        Flip/Rotate. Ctrl+Scroll to resize a card.</span
+      >
+    </footer>
+
+    <script type="module" src="./JS/app.js"></script>
+  </body>
+</html>
